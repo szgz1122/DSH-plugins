@@ -1,6 +1,6 @@
 {
     "name":  "dsh-plugin-store",
-    "version":  "0.4.1",
+    "version":  "0.4.2",
     "description":  "把自写 DSH 插件源接入官方插件发现页：不再注入标题栏按钮，只向 Discover 提供我们的插件索引。",
     "keywords":  [
                      "dsh",
@@ -17,6 +17,7 @@
                 },
     "files":  [
                   "lib",
+                  "market",
                   "cordis.patch.yml",
                   "README.md",
                   "LICENSE"

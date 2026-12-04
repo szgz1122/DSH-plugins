@@ -29,9 +29,10 @@ import { installMarketSource } from './market.js'
 
 const NS = 'dsh-plugin-store'
 const BASE = '/dsh-plugin-store'
-const VERSION = '0.4.0'
+const VERSION = '0.4.2'
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DEMO_FILE = path.join(PACKAGE_ROOT, 'assets', 'demo.mp4')
+const MARKET_FILE = path.join(PACKAGE_ROOT, 'market', 'index.json')
 const STARTED_AT = nowIso()
 
 const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
@@ -1753,9 +1754,7 @@ function apply(ctx) {
     }
   }
 
-  /* v0.4：不再维护自己的插件商店/管理器界面，只把我们的插件源接进官方发现页。 */
-  installMarketSource(ctx, log)
-
+  /* v0.4：把我们的插件源接进官方发现页；来源由本插件自己的本地路由提供。 */
   if (!hasRoutes(webServer)) {
     try {
       ctx.logger?.warn?.(`[${NS}] 当前 profile 没有可用的 webServer，插件商店的接口不会注册。`)
@@ -1866,6 +1865,30 @@ function apply(ctx) {
       return new URL('http://127.0.0.1/')
     }
   }
+
+  /* 官方 Discover 的索引文件：公开路由，供本机 pluginMarket 直接读取。 */
+  disposers.push(
+    registerRoute(
+      {
+        kind: 'exact',
+        path: `${BASE}/market/index.json`,
+        handler: (req, res) => {
+          try {
+            const body = fs.readFileSync(MARKET_FILE)
+            res.writeHead(200, {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store',
+              'Content-Length': String(body.length)
+            })
+            res.end(body)
+          } catch (error) {
+            sendJson(res, 500, { ok: false, error: `插件索引不可用：${String(error?.message || error)}` })
+          }
+        }
+      },
+      { publicRoute: true }
+    )
+  )
 
   /* 健康检查：公开路由，方便确认插件是否活着、浏览器半侧是否已经加载。 */
   disposers.push(
@@ -2714,6 +2737,15 @@ function apply(ctx) {
       }
     })
   )
+
+  /* 所有路由注册完成后再登记来源：pluginMarket 会立即访问上面的本地索引路由。 */
+  try {
+    const origin = typeof webServer.getOrigin === 'function' ? webServer.getOrigin() : ''
+    if (origin) installMarketSource(ctx, log, `${origin}${BASE}/market/index.json`)
+    else log('无法取得 webServer origin，跳过官方插件源登记')
+  } catch (error) {
+    log(`无法取得 webServer origin：${String(error?.message || error)}`)
+  }
 
   ctx.effect(() => () => {
     for (const dispose of disposers) {

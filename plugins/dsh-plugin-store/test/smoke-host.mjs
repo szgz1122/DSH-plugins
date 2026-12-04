@@ -181,6 +181,7 @@ assert.deepEqual(paths, [
   '/dsh-plugin-store/installed',
   '/dsh-plugin-store/manager/list',
   '/dsh-plugin-store/manager/toggle',
+  '/dsh-plugin-store/market/index.json',
   '/dsh-plugin-store/ping',
   '/dsh-plugin-store/resolve',
   '/dsh-plugin-store/search',
@@ -253,7 +254,7 @@ const health = await call('/dsh-plugin-store/health')
 assert.equal(health.status, 200)
 assert.equal(health.body.ok, true)
 assert.equal(health.body.name, 'dsh-plugin-store')
-assert.equal(health.body.version, '0.4.1')
+assert.equal(health.body.version, '0.4.2')
 // 词库在后台加载，健康检查只要求字段存在
 assert.ok(health.body.catalog && typeof health.body.catalog.state === 'string')
 
@@ -491,11 +492,11 @@ fs.rmSync(importSrc, { recursive: true, force: true })
 
 /* ── 释放 ───────────────────────────────────────────────────────────────── */
 
-assert.equal(routes.length, 21)
+assert.equal(routes.length, 22)
 for (const dispose of disposers) dispose()
 assert.equal(routes.length, 0)
 
-console.log('smoke-host: ok (21 routes, search/verify/resolve/install guards/config/ping/catalog/manager/backup/import/progress/demo)')
+console.log('smoke-host: ok (22 routes, search/verify/resolve/install guards/config/ping/catalog/manager/backup/import/progress/market/demo)')
 
 
 
