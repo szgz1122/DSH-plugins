@@ -1,0 +1,37 @@
+{
+    "name":  "dsh-plugin-store",
+    "version":  "0.4.0",
+    "description":  "把自写 DSH 插件源接入官方插件发现页：不再注入标题栏按钮，只向 Discover 提供我们的插件索引。",
+    "keywords":  [
+                     "dsh",
+                     "dsh-plugin",
+                     "deepseek-harness",
+                     "plugin-store",
+                     "market"
+                 ],
+    "type":  "module",
+    "main":  "lib/index.js",
+    "exports":  {
+                    ".":  "./lib/index.js",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib",
+                  "cordis.patch.yml",
+                  "README.md",
+                  "LICENSE"
+              ],
+    "scripts":  {
+                    "test":  "node test/smoke-host.mjs"
+                },
+    "license":  "MIT",
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            },
+    "author":  "DSH plugin store"
+}

@@ -1,0 +1,11 @@
+# dsh-plugin-store — DSH bundle patch
+#
+# 把插件商店的 Host 半侧挂进当前 profile 的配置树；浏览器半侧由 package.json 的
+# dsh.client 声明，宿主按声明自动组装，这里不写。
+#
+# 安装（不要手改 profile patch）：
+#   dsh plugin --profile desktop add link:<本目录>
+#
+- insert:
+    - id: dsh-plugin-store
+      name: dsh-plugin-store

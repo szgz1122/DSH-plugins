@@ -9,6 +9,7 @@
 
 | 插件 / Plugin | 版本 / Version | 状态 / Status | 中文简介 | English description |
 | --- | --- | --- | --- | --- |
+| **dsh-plugin-store** | 0.4.0 | 可用 / Active | 把本仓库接入 DSH 官方「插件管理 → 发现」页：自动登记我们的插件索引，不再提供自己的标题栏按钮或商店界面。 | Registers this repository as a source in DSH’s built-in **Plugins → Discover** page; no title-bar buttons or custom store UI. |
 | **dsh-archive-center** | 0.2.1 | 可用 / Active | 标题栏「已归档」按钮：查看被归档（隐藏）的会话，可恢复（工作区缺失时按原目录重建），或经二次确认后彻底删除（含子会话）。 | Adds an “Archived” title-bar button to browse archived (hidden) sessions, restore them (recreating the workspace folder when missing), or permanently delete them after confirmation (including child sessions). |
 | **dsh-token-wave** | 0.2.1 | 可用 / Active | 标题栏显示 DeepSeek Token 当前峰期/谷期（峰红谷绿），点开查看最近 30 天逐小时价格走势；峰段、峰谷单价、窗口天数均可配置。 | Title-bar token pricing indicator: shows the current peak/valley phase (red/green) plus a configurable 30-day hourly price chart; peak windows, prices and range are editable. |
 | **dsh-deepseek-share** | 0.1.0 | 可用 / Active | 「+ → 指令」里的「读取 DeepSeek 分享对话」：粘贴 DeepSeek 网页版分享链接，读取对话并交给当前模型；标题与说明中英自动切换。 | “Read DeepSeek shared chat” in the composer’s + → Commands menu: paste a DeepSeek web share link, read the conversation into the current model; label/description follow the UI language. |
@@ -17,8 +18,22 @@
 | **dsh-archived-sessions** | 0.1.0 | 历史版本 / Legacy | 早期版归档面板，列出已归档会话并一键恢复；只改工作区记账，不改写会话日志。已被 `dsh-archive-center` 取代。 | Early archived-sessions panel that lists archived sessions and restores them; only touches workspace bookkeeping, never session logs. Superseded by `dsh-archive-center`. |
 | **dsh-session-unarchive** | 1.0.0 | 历史版本 / Legacy | 早期会话恢复的宿主侧能力，无客户端界面。 | Early host-side session-unarchive helper; no client UI. |
 
-> `dsh-plugin-store`（标题栏「演示 DEMO」按钮、插件商店/插件管理/配置迁移，含 174 MB 演示视频）**不包含在本仓库**，它单独打成了压缩包。
-> `dsh-plugin-store` (the “Demo” title-bar button plus plugin store / plugin manager / config migration, including its 174 MB demo video) is **not included in this repository**; it is distributed separately as a zip.
+> `dsh-plugin-store` 自 v0.4.0 起也已收录在本仓库；它的浏览器商店/管理器 UI 已移除，只负责把本仓库的插件索引接入 DSH 官方「发现」页。174 MB 演示视频不进入 Git。
+> `dsh-plugin-store` has been included since v0.4.0; its custom store/manager UI is gone, and it only registers this repository’s plugin index in DSH’s built-in **Discover** page. The 174 MB demo video is not committed.
+
+---
+
+## 官方插件发现源 / Official Discover source
+
+`dsh-plugin-store` 会自动把下面的索引追加到 DSH 官方插件来源列表：
+
+```text
+https://raw.githubusercontent.com/szgz1122/DSH-plugins/main/market/index.json
+```
+
+这个索引使用 DSH 官方的 `dsh-plugin-market-index` format 1，指向本仓库各插件的 Git 源码目录。安装完成后，打开 DSH → **插件管理 → 发现** 就能看到「DSH 自研插件源」，直接用官方安装器安装或更新。
+
+The `dsh-plugin-store` plugin appends the index above to DSH’s configured plugin-market sources. The index uses the official `dsh-plugin-market-index` format 1 and points at each plugin’s Git source directory in this repository. Open **Plugins → Discover** to see and install from “DSH Plugins”.
 
 ---
 
@@ -91,8 +106,11 @@ dsh plugin --profile desktop add "link:<绝对路径>/DSH-plugin-collection/plug
 ```text
 DSH-plugins/
 ├── README.md                 ← 本文件 / this file
+├── market/
+│   └── index.json            ← 官方 Discover 使用的插件索引 / index used by Discover
 ├── dist/                     ← 可直接安装的 tgz 包 / prebuilt installable tarballs
 └── plugins/
+    ├── dsh-plugin-store/
     ├── dsh-archive-center/
     ├── dsh-archived-sessions/
     ├── dsh-session-unarchive/
