@@ -182,6 +182,7 @@ assert.deepEqual(paths, [
   '/dsh-plugin-store/manager/list',
   '/dsh-plugin-store/manager/toggle',
   '/dsh-plugin-store/market/index.json',
+  '/dsh-plugin-store/market/register',
   '/dsh-plugin-store/ping',
   '/dsh-plugin-store/resolve',
   '/dsh-plugin-store/search',
@@ -492,11 +493,11 @@ fs.rmSync(importSrc, { recursive: true, force: true })
 
 /* ── 释放 ───────────────────────────────────────────────────────────────── */
 
-assert.equal(routes.length, 22)
+assert.equal(routes.length, 23)
 for (const dispose of disposers) dispose()
 assert.equal(routes.length, 0)
 
-console.log('smoke-host: ok (22 routes, search/verify/resolve/install guards/config/ping/catalog/manager/backup/import/progress/market/demo)')
+console.log('smoke-host: ok (23 routes, search/verify/resolve/install guards/config/ping/catalog/manager/backup/import/progress/market/demo)')
 
 
 

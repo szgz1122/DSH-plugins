@@ -25,7 +25,7 @@ import os from 'node:os'
 import { spawn, spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { installMarketSource } from './market.js'
+import { announceMarketSource } from './market.js'
 
 const NS = 'dsh-plugin-store'
 const BASE = '/dsh-plugin-store'
@@ -33,6 +33,7 @@ const VERSION = '0.4.2'
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DEMO_FILE = path.join(PACKAGE_ROOT, 'assets', 'demo.mp4')
 const MARKET_FILE = path.join(PACKAGE_ROOT, 'market', 'index.json')
+const marketState = { status: 'idle', url: null, error: null, at: null }
 const STARTED_AT = nowIso()
 
 const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
@@ -1890,6 +1891,50 @@ function apply(ctx) {
     )
   )
 
+  /* 在 HTTP 请求里登记来源，避开插件加载事务对 settings.update 的嵌套限制。 */
+  disposers.push(
+    registerRoute(
+      {
+        kind: 'exact',
+        path: `${BASE}/market/register`,
+        handler: async (req, res) => {
+          const market = typeof ctx.get === 'function' ? ctx.get('pluginMarket') : undefined
+          if (!market || typeof market.setIndexes !== 'function' || typeof market.listIndexes !== 'function') {
+            sendJson(res, 503, { ok: false, error: 'pluginMarket 服务不可用' })
+            return
+          }
+          try {
+            let origin = ''
+            try {
+              origin = typeof webServer.getOrigin === 'function' ? webServer.getOrigin() : ''
+            } catch {
+              origin = ''
+            }
+            if (!origin) origin = `http://${req.headers.host || '127.0.0.1'}`
+            const indexUrl = `${origin}${BASE}/market/index.json`
+            const current = market
+              .listIndexes()
+              .map((item) => (item && typeof item.url === 'string' ? item.url : ''))
+              .filter(Boolean)
+            if (current.includes(indexUrl)) {
+              Object.assign(marketState, { status: 'present', url: indexUrl, error: null, at: nowIso() })
+              sendJson(res, 200, { ok: true, market: marketState })
+              return
+            }
+            await market.setIndexes([...current, indexUrl])
+            Object.assign(marketState, { status: 'registered', url: indexUrl, error: null, at: nowIso() })
+            sendJson(res, 200, { ok: true, market: marketState })
+          } catch (error) {
+            const message = String(error?.message || error)
+            Object.assign(marketState, { status: 'error', error: message, at: nowIso() })
+            sendJson(res, 500, { ok: false, error: message, market: marketState })
+          }
+        }
+      },
+      { publicRoute: true }
+    )
+  )
+
   /* 健康检查：公开路由，方便确认插件是否活着、浏览器半侧是否已经加载。 */
   disposers.push(
     registerRoute(
@@ -1919,6 +1964,7 @@ function apply(ctx) {
             cli: resolveCliJs(),
             dshVersion: dshVersion(),
             manager: Boolean(managerService()),
+            market: marketState,
             ping,
             jobs,
             catalog: catalogPayload(),
@@ -2738,14 +2784,38 @@ function apply(ctx) {
     })
   )
 
-  /* 所有路由注册完成后再登记来源：pluginMarket 会立即访问上面的本地索引路由。 */
-  try {
-    const origin = typeof webServer.getOrigin === 'function' ? webServer.getOrigin() : ''
-    if (origin) installMarketSource(ctx, log, `${origin}${BASE}/market/index.json`)
-    else log('无法取得 webServer origin，跳过官方插件源登记')
-  } catch (error) {
-    log(`无法取得 webServer origin：${String(error?.message || error)}`)
+  /* 路由注册完成后再登记来源；端口可能还没绑定，getOrigin() 失败就短重试。 */
+  let marketAttempts = 0
+  let marketTimer = null
+  const startMarketSource = () => {
+    marketTimer = null
+    let origin = ''
+    let originError = null
+    try {
+      origin = typeof webServer.getOrigin === 'function' ? webServer.getOrigin() : ''
+    } catch (error) {
+      originError = String(error?.message || error)
+    }
+    if (!origin) {
+      marketAttempts += 1
+      Object.assign(marketState, {
+        status: 'waiting-origin',
+        url: null,
+        error: originError,
+        at: nowIso()
+      })
+      if (marketAttempts <= 60) marketTimer = setTimeout(startMarketSource, 500)
+      else log(`等待 webServer origin 超时，跳过官方插件源登记：${originError || 'unknown'}`)
+      return
+    }
+    announceMarketSource(origin, log, (next) => {
+      Object.assign(marketState, next, { at: nowIso() })
+    })
   }
+  startMarketSource()
+  disposers.push(() => {
+    if (marketTimer) clearTimeout(marketTimer)
+  })
 
   ctx.effect(() => () => {
     for (const dispose of disposers) {

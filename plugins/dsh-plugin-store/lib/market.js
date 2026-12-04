@@ -1,42 +1,24 @@
 /**
- * 把本插件的「我们的插件下载源」登记进 DSH 官方插件市场的发现页。
+ * 通知本插件自己的登记路由，把「我们的插件下载源」接进 DSH 官方插件市场的发现页。
  *
- * 官方 Discover 只读取用户配置的 plugin-market index URL。这里不维护自己的
- * 商店 UI，而是在插件加载时把本插件提供的本地 index 地址补进现有来源列表。
- * 只追加、不删除用户已有的来源；失败只记日志，不影响插件本身运行。
+ * 不在插件加载事务里直接调用 pluginMarket.setIndexes：那会走 settings.update，
+ * 被 loader 判为嵌套 HMR 事务。改为请求本插件的公开路由，让请求处理函数在加载
+ * 事务之外完成登记。
  */
-export function installMarketSource(ctx, log, indexUrl) {
-  if (!ctx || typeof ctx.inject !== 'function' || typeof indexUrl !== 'string' || !indexUrl) return
+export async function announceMarketSource(origin, log, onState) {
+  const url = `${origin}/dsh-plugin-store/market/register`
   try {
-    ctx.inject(['pluginMarket'], (scope) => {
-      const pluginMarket = scope.pluginMarket
-      if (!pluginMarket || typeof pluginMarket.setIndexes !== 'function' || typeof pluginMarket.listIndexes !== 'function') {
-        return
-      }
-
-      scope.effect(() => {
-        let active = true
-        const ensure = async () => {
-          try {
-            const current = pluginMarket
-              .listIndexes()
-              .map((item) => (item && typeof item.url === 'string' ? item.url : ''))
-              .filter(Boolean)
-            if (current.includes(indexUrl)) return
-            if (!active) return
-            await pluginMarket.setIndexes([...current, indexUrl])
-            log?.(`已向官方插件发现页加入插件源：${indexUrl}`)
-          } catch (error) {
-            log?.(`插件源登记失败：${String(error?.message || error)}`)
-          }
-        }
-        ensure()
-        return () => {
-          active = false
-        }
-      }, 'dsh-plugin-store: official market source')
-    })
+    const response = await fetch(url, { method: 'POST' })
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok || data.ok !== true) {
+      throw new Error(data.error || `HTTP ${response.status}`)
+    }
+    const market = data.market || { status: 'registered', url: `${origin}/dsh-plugin-store/market/index.json` }
+    onState?.(market)
+    log?.(`官方插件发现源已登记：${market.url || ''}`)
   } catch (error) {
-    log?.(`无法接入官方插件发现页：${String(error?.message || error)}`)
+    const message = String(error?.message || error)
+    onState?.({ status: 'error', error: message })
+    log?.(`插件源登记失败：${message}`)
   }
 }
