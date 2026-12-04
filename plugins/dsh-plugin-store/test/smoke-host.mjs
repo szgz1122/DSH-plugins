@@ -253,7 +253,7 @@ const health = await call('/dsh-plugin-store/health')
 assert.equal(health.status, 200)
 assert.equal(health.body.ok, true)
 assert.equal(health.body.name, 'dsh-plugin-store')
-assert.equal(health.body.version, '0.4.0')
+assert.equal(health.body.version, '0.4.1')
 // 词库在后台加载，健康检查只要求字段存在
 assert.ok(health.body.catalog && typeof health.body.catalog.state === 'string')
 

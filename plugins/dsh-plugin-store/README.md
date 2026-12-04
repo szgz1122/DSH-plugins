@@ -16,7 +16,7 @@
 3. 如果还没有我们的来源，就把下面这个公开索引追加进去：
 
 ```text
-https://raw.githubusercontent.com/szgz1122/DSH-plugins/main/market/index.json
+https://cdn.jsdelivr.net/gh/szgz1122/DSH-plugins@main/market/index.json
 ```
 
 4. 索引文件的格式是 DSH 官方 `dsh-plugin-market-index` format 1，指向 `DSH-plugins` 仓库中各插件的 Git 源码目录；
@@ -42,4 +42,4 @@ dsh plugin --profile desktop add "link:<本目录绝对路径>"
 ## 源仓库 / Source repository
 
 - 插件合集：<https://github.com/szgz1122/DSH-plugins>
-- 索引：<https://raw.githubusercontent.com/szgz1122/DSH-plugins/main/market/index.json>
+- 索引：<https://cdn.jsdelivr.net/gh/szgz1122/DSH-plugins@main/market/index.json>

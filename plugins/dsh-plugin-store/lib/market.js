@@ -6,7 +6,7 @@
  * 只追加、不删除用户已有的来源；失败只记日志，不影响插件本身运行。
  */
 export const MARKET_INDEX_URL =
-  'https://raw.githubusercontent.com/szgz1122/DSH-plugins/main/market/index.json'
+  'https://cdn.jsdelivr.net/gh/szgz1122/DSH-plugins@main/market/index.json'
 
 export function installMarketSource(ctx, log) {
   if (!ctx || typeof ctx.inject !== 'function') return
