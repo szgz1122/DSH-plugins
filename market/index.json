@@ -29,11 +29,11 @@
       "versions": [
         {
           "version": "0.2.1",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-archive-center"
           }
         }
@@ -58,11 +58,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-archived-sessions"
           }
         }
@@ -87,11 +87,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-deepseek-share"
           }
         }
@@ -116,11 +116,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-pending-dock"
           }
         }
@@ -144,12 +144,12 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "publishTimestamp": 1796346117,
+          "version": "0.4.1",
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-plugin-store"
           }
         }
@@ -174,11 +174,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-session-unarchive"
           }
         }
@@ -203,11 +203,11 @@
       "versions": [
         {
           "version": "0.2.1",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-token-wave"
           }
         }
@@ -232,11 +232,11 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796346117,
+          "publishTimestamp": 1796346351,
           "source": {
             "type": "git",
             "url": "https://github.com/szgz1122/DSH-plugins.git",
-            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "commit": "3bf7c352d0e6a7572ace02af4cf32a919c985266",
             "path": "plugins/dsh-web-search-multi"
           }
         }
