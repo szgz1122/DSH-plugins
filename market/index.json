@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "title": {
+    "zh-CN": "DSH 自研插件源",
+    "en": "DSH Self-made Plugins"
+  },
+  "description": {
+    "zh-CN": "DSH-plugins 仓库的自写插件集合，安装/更新交给 DSH 官方插件管理器。",
+    "en": "Self-made plugins from the DSH-plugins repository, installed and updated by the official DSH plugin manager."
+  },
+  "metadata": {},
+  "plugins": [
+    {
+      "name": "@local/dsh-archive-center",
+      "title": {
+        "zh-CN": "DSH 归档中心",
+        "en": "DSH Archive Center"
+      },
+      "description": {
+        "zh-CN": "标题栏「已归档」：查看、恢复或彻底删除被归档的会话。",
+        "en": "Archived-session center: browse, restore or permanently delete archived sessions."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-archive-center"
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-archive-center"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-archived-sessions",
+      "title": {
+        "zh-CN": "DSH 已归档会话",
+        "en": "DSH Archived Sessions"
+      },
+      "description": {
+        "zh-CN": "早期版归档会话面板（已被 dsh-archive-center 取代）。",
+        "en": "Early archived-sessions panel, superseded by dsh-archive-center."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-archived-sessions"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-archived-sessions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-deepseek-share",
+      "title": {
+        "zh-CN": "DeepSeek 分享对话读取器",
+        "en": "DeepSeek Share Reader"
+      },
+      "description": {
+        "zh-CN": "在「+ → 指令」中读取 DeepSeek 网页版分享链接里的对话并交给模型。",
+        "en": "Read a DeepSeek web share link from the composer’s + → Commands menu and feed it to the model."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-deepseek-share"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-deepseek-share"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-pending-dock",
+      "title": {
+        "zh-CN": "DSH 待办坞",
+        "en": "DSH Pending Dock"
+      },
+      "description": {
+        "zh-CN": "把工作区的 _待办/pending.json 显示在输入框上方。",
+        "en": "Renders the workspace’s _待办/pending.json above the composer."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-pending-dock"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-pending-dock"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-store",
+      "title": {
+        "zh-CN": "DSH 插件源",
+        "en": "DSH Plugin Source"
+      },
+      "description": {
+        "zh-CN": "把 DSH-plugins 仓库接入官方「插件管理 → 发现」页，不再注入标题栏按钮。",
+        "en": "Registers the DSH-plugins repository in DSH’s built-in Plugins → Discover page; no title-bar buttons."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-plugin-store"
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-plugin-store"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-session-unarchive",
+      "title": {
+        "zh-CN": "DSH 会话恢复",
+        "en": "DSH Session Unarchive"
+      },
+      "description": {
+        "zh-CN": "早期会话恢复的宿主侧能力，无客户端界面。",
+        "en": "Early host-side session-unarchive helper; no client UI."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-session-unarchive"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-session-unarchive"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-token-wave",
+      "title": {
+        "zh-CN": "DSH 价格走势图",
+        "en": "DSH Token Wave"
+      },
+      "description": {
+        "zh-CN": "标题栏显示 DeepSeek Token 峰/谷，点开查看最近 30 天逐小时价格走势。",
+        "en": "Title-bar token peak/valley indicator with a 30-day hourly price chart."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-token-wave"
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-token-wave"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-web-search-multi",
+      "title": {
+        "zh-CN": "DSH 多引擎搜索",
+        "en": "DSH Multi Web Search"
+      },
+      "description": {
+        "zh-CN": "为 DSH 的 web 搜索 seam 增加多个搜索提供商。",
+        "en": "Adds extra search providers to DSH’s web search seam."
+      },
+      "author": "szgz1122",
+      "homepage": "https://github.com/szgz1122/DSH-plugins",
+      "repository": {
+        "url": "https://github.com/szgz1122/DSH-plugins",
+        "directory": "plugins/dsh-web-search-multi"
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796346117,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/szgz1122/DSH-plugins.git",
+            "commit": "6d7f8e7746150d8bcaa6716bd951ab25c910a740",
+            "path": "plugins/dsh-web-search-multi"
+          }
+        }
+      ]
+    }
+  ]
+}
